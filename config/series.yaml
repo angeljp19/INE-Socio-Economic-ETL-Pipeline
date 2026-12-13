@@ -1,0 +1,33 @@
+pipeline:
+  name: ine_housing_living_conditions_etl
+  base_url: "https://servicios.ine.es/wstempus/js/ES"
+  request_timeout_seconds: 20
+  max_retries: 3
+  default_nult: 12
+
+tables:
+  - id: 79563
+    code: "IPV_CCAA"
+    name: "Índice de Precios de Vivienda (IPV) por CCAA"
+    domain: "housing"
+    frequency: "quarterly"
+    endpoint_type: "DATOS_TABLA"
+    nult: 16 
+    enabled: true
+    filters:
+      housing_types: ["General"]
+      metrics: ["Índice", "Variación anual"]
+      exclude_territories: ["Nacional"]
+
+  - id: 9947
+    code: "ECV_CCAA"
+    name: "Renta anual neta media por persona y unidad de consumo por CCAA"
+    domain: "living_conditions"
+    frequency: "annual"
+    endpoint_type: "DATOS_TABLA"
+    nult: 10 #
+    enabled: true
+    filters:
+      income_types: ["Renta neta media por persona"]
+      subtypes: ["Total"]
+      exclude_territories: ["Total Nacional"]
